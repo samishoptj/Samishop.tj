@@ -5,53 +5,336 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Samishop.tj - Премиум Интернет-Магазин</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial; background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
-        .header { background: rgba(255,255,255,0.95); padding: 1rem; position: fixed; width: 100%; top: 0; }
-        .nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; }
-        .logo { font-size: 1.5rem; font-weight: bold; color: #667eea; }
-        .hero { padding: 120px 2rem 60px; text-align: center; margin-top: 60px; }
-        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
-        .cta-button { background: #ff6b6b; color: white; padding: 12px 30px; text-decoration: none; border-radius: 25px; }
-        .products { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
-        .product-card { background: white; color: #333; padding: 1.5rem; border-radius: 15px; text-align: center; }
-        .footer { background: #2c3e50; text-align: center; padding: 2rem; margin-top: 2rem; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .hero {
+            color: white;
+            padding: 150px 2rem 80px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: #ff5252;
+        }
+        
+        .products {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .product-card .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 1.5rem 0;
+        }
+        
+        .buy-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        .buy-button:hover {
+            background: #2980b9;
+        }
+        
+        .features {
+            background: rgba(255,255,255,0.95);
+            margin: 4rem 0;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
     </style>
 </head>
 <body>
     <header class="header">
         <nav class="nav">
             <div class="logo">🛍️ SAMISHOP.TJ</div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#products">Товары</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
         </nav>
     </header>
 
-    <section class="hero">
+    <section class="hero" id="home">
         <h1>ПРЕМИУМ КАЧЕСТВО</h1>
         <p>Самый быстрый интернет-магазин в Согдийской области</p>
         <a href="#products" class="cta-button">Смотреть товары</a>
     </section>
 
     <section class="products" id="products">
-        <h2>Наши Товары</h2>
+        <h2 class="section-title">Наши Товары</h2>
         <div class="product-grid">
             <div class="product-card">
-                <div style="font-size: 3rem;">📱</div>
-                <h3>Смартфон</h3>
-                <p>2,500,000 сомони</p>
-                <button style="background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 20px; width: 100%; margin-top: 1rem;">Купить</button>
+                <div class="product-image">📱</div>
+                <h3>Смартфон Premium</h3>
+                <p>Флагманский смартфон с лучшей камерой</p>
+                <div class="price">2,800,000 сомони</div>
+                <button class="buy-button">Купить сейчас</button>
             </div>
+            
             <div class="product-card">
-                <div style="font-size: 3rem;">🎧</div>
-                <h3>Наушники</h3>
-                <p>350,000 сомони</p>
-                <button style="background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 20px; width: 100%; margin-top: 1rem;">Купить</button>
+                <div class="product-image">🎧</div>
+                <h3>Наушники Pro</h3>
+                <p>Высококачественный звук</p>
+                <div class="price">450,000 сомони</div>
+                <button class="buy-button">Купить сейчас</button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">⌚</div>
+                <h3>Умные часы</h3>
+                <p>Стиль и технологии</p>
+                <div class="price">1,500,000 сомони</div>
+                <button class="buy-button">Купить сейчас</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Быстрая доставка</h3>
+                <p>Доставка по Согдийской области за 24 часа</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>100% гарантия</h3>
+                <p>Гарантия качества на все товары</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Премиум качество</h3>
+                <p>Только оригинальная продукция</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3>Поддержка 24/7</h3>
+                <p>Всегда на связи с клиентами</p>
             </div>
         </div>
     </section>
 
     <footer class="footer">
-        <p>© 2024 SAMISHOP.TJ | 📞 +992 123 45 67 89</p>
+        <p>&copy; 2024 SAMISHOP.TJ. Все права защищены.</p>
+        <p style="margin-top: 1rem;">📧 Email: info@samishop.tj | 📞 Телефон: +992 123 45 67 89</p>
+        <p>📍 Согдийская область, Таджикистан</p>
     </footer>
+
+    <script>
+        document.querySelectorAll('.buy-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.parentElement.querySelector('h3').textContent;
+                const productPrice = this.parentElement.querySelector('.price').textContent;
+                alert(`Спасибо за заказ! ${productName} - ${productPrice}\nМы свяжемся с вами в ближайшее время!`);
+            });
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body>
 </html>
