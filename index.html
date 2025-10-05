@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samishop.tj - Премиум Интернет-Магазин</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial; background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .header { background: rgba(255,255,255,0.95); padding: 1rem; position: fixed; width: 100%; top: 0; }
+        .nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #667eea; }
+        .hero { padding: 120px 2rem 60px; text-align: center; margin-top: 60px; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-button { background: #ff6b6b; color: white; padding: 12px 30px; text-decoration: none; border-radius: 25px; }
+        .products { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .product-card { background: white; color: #333; padding: 1.5rem; border-radius: 15px; text-align: center; }
+        .footer { background: #2c3e50; text-align: center; padding: 2rem; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">🛍️ SAMISHOP.TJ</div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>ПРЕМИУМ КАЧЕСТВО</h1>
+        <p>Самый быстрый интернет-магазин в Согдийской области</p>
+        <a href="#products" class="cta-button">Смотреть товары</a>
+    </section>
+
+    <section class="products" id="products">
+        <h2>Наши Товары</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div style="font-size: 3rem;">📱</div>
+                <h3>Смартфон</h3>
+                <p>2,500,000 сомони</p>
+                <button style="background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 20px; width: 100%; margin-top: 1rem;">Купить</button>
+            </div>
+            <div class="product-card">
+                <div style="font-size: 3rem;">🎧</div>
+                <h3>Наушники</h3>
+                <p>350,000 сомони</p>
+                <button style="background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 20px; width: 100%; margin-top: 1rem;">Купить</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2024 SAMISHOP.TJ | 📞 +992 123 45 67 89</p>
+    </footer>
+</body>
+</html>
